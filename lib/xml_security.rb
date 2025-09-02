@@ -400,8 +400,8 @@ module XMLSecurity
         cache_referenced_xml(soft)
       end
 
-      return append_error("No Signature Algorithm Method found", soft) if @signature_algorithm.nil?  
-      return append_error("No Signature node found", soft) if @signature.nil?  
+      return append_error("No Signature Algorithm Method found", soft) if @signature_algorithm.nil?
+      return append_error("No Signature node found", soft) if @signature.nil?
       return append_error("No canonized SignedInfo ", soft) if @cached_signed_info.nil?
       return append_error("No Reference node found", soft) if @ref.nil?
       return append_error("No referenced XML", soft) if @referenced_xml.nil?
@@ -479,7 +479,7 @@ module XMLSecurity
 
       return nil if reference_element.nil?
 
-      sei = reference_element.attribute("URI").value[1..-1]
+      sei = reference_element.attribute("URI")&.value[1..-1]
       sei.nil? ? reference_element.parent.parent.parent.attribute("ID").value : sei
     end
 
